@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Poker Patio - Heads-Up Hold'em</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="felt-glow" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">Poker Patio</div>
+          <div class="brand-sub">헤즈업 텍사스 홀덤</div>
+        </div>
+
+        <div class="top-stats">
+          <div class="stat-pill">내 칩 <strong id="walletAmount">$900</strong></div>
+          <div class="stat-pill">팟 <strong id="potValue">$0</strong></div>
+          <button class="ghost mini" id="openOpponentPicker" type="button">상대 결정</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="table-panel" aria-label="게임 테이블">
+          <div class="status-banner" id="resultBanner" role="status" aria-live="polite">
+            <div class="result-title"></div>
+            <div class="result-subtitle"></div>
+          </div>
+
+          <div class="action-toast" id="actionToast" aria-live="polite"></div>
+
+          <div class="opponent-zone">
+            <div class="opponent-chip">
+              <div class="avatar" id="opponentAvatar">상</div>
+              <div class="opponent-info">
+                <div class="opponent-name" id="opponentName">상대</div>
+                <div class="opponent-meta">
+                  <span id="opponentStyle">밸런스</span>
+                  <span id="opponentStack">$900</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-strip opponent-cards" id="opponentCards" aria-label="상대 카드"></div>
+            <div class="seat-action-line" id="opponentAction"></div>
+          </div>
+
+          <section class="table-area">
+            <div class="poker-table">
+              <div class="pot-chip">
+                <span class="pot-label">POT</span>
+                <strong id="potValueInner">$0</strong>
+              </div>
+
+              <div class="board" id="boardCards" aria-label="보드 카드"></div>
+
+              <div class="dealer-badge" id="dealerBadge">BTN</div>
+            </div>
+          </section>
+
+          <div class="hero-zone">
+            <div class="hero-hand" aria-label="내 카드">
+              <div class="card-strip" id="heroCards"></div>
+            </div>
+            <div class="hero-action-line" id="heroAction"></div>
+          </div>
+        </section>
+
+        <section class="controls-panel" aria-label="액션 컨트롤">
+          <div class="action-row">
+            <button class="bet-button fold" id="foldButton" data-action="fold" type="button">폴드</button>
+            <button class="bet-button call" id="callButton" data-action="call" type="button">체크/콜</button>
+            <button class="bet-button raise" id="raiseButton" data-action="raise" type="button">레이즈</button>
+            <button class="bet-button allin" id="allInButton" data-action="allin" type="button">올인</button>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip-label">레이즈 칩</span>
+            <button class="chip active" data-chip="10" type="button">10</button>
+            <button class="chip" data-chip="25" type="button">25</button>
+            <button class="chip" data-chip="50" type="button">50</button>
+            <button class="chip" data-chip="100" type="button">100</button>
+            <label class="bet-input">
+              <span>직접 입력</span>
+              <input id="betInput" type="number" min="10" step="5" value="50" />
+            </label>
+            <div class="chip-value">현재 선택 <strong id="betAmount">50</strong></div>
+          </div>
+
+          <div class="status-row">
+            <div>현재 단계: <strong id="stageLabel">대기</strong></div>
+            <div>블라인드: <strong id="blindLabel">10 / 20</strong></div>
+          </div>
+
+          <div class="status-message" id="statusMessage">상대를 정하면 자동으로 게임이 시작됩니다.</div>
+        </section>
+      </main>
+    </div>
+
+    <div class="opponent-sheet" id="opponentSheet" aria-hidden="true">
+      <div class="opponent-sheet-backdrop" id="closeOpponentPicker"></div>
+      <div class="opponent-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="opponentSheetTitle">
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-title" id="opponentSheetTitle">상대 결정</div>
+            <div class="sheet-subtitle">랜덤 선택 또는 직접 지정을 고를 수 있습니다.</div>
+          </div>
+          <button class="ghost mini" id="sheetCloseButton" type="button">닫기</button>
+        </div>
+
+        <div class="mode-row">
+          <button class="mode-button active" id="randomOpponentMode" type="button">랜덤</button>
+          <button class="mode-button" id="manualOpponentMode" type="button">직접 지정</button>
+        </div>
+
+        <div class="opponent-grid" id="opponentGrid"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
